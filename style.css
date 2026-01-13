@@ -1,0 +1,153 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* AQUÍ PONES EL LINK DE TU FOTO DE FONDO */
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                      url('fotoazulito.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 { color: #2c3e50; font-size: 1.5rem; margin-bottom: 20px; }
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.option-card {
+    border: 2px solid #3498db;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option-card:hover { background: #ebf5fb; }
+
+.custom-option { margin-top: 15px; text-align: left; }
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.heart {
+    position: fixed;
+    top: -1vh;
+    transform: translateY(0);
+    animation: fall 3s linear forwards;
+    font-size: 1.5rem;
+    z-index: 999;
+    user-select: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+button:hover { transform: scale(1.05); background-color: #2980b9; }
+
+/* --- NUEVOS ESTILOS PARA LAS FOTOS LATERALES --- */
+
+/* El contenedor que alinea las 3 cosas en fila */
+.main-wrapper {
+    display: flex;
+    align-items: center; /* Centra verticalmente las fotos con el formulario */
+    justify-content: center;
+    gap: 30px; /* Espacio entre el formulario y las fotos */
+    width: 95%;
+    max-width: 1200px; /* Que no se expanda demasiado en pantallas gigantes */
+}
+
+/* Contenedor de cada foto lateral */
+.side-photo-container {
+    flex: 1; /* Toman el espacio disponible */
+    display: flex;
+    justify-content: center;
+}
+
+/* El estilo de las imágenes en sí */
+.side-img {
+    width: 100%; /* Que ocupen su contenedor */
+    max-width: 250px; /* Pero que no sean más grandes que esto */
+    height: 350px; /* Una altura fija para que se vean uniformes */
+    object-fit: cover; /* Recorta la imagen para llenar el espacio sin deformarse */
+    border-radius: 20px; /* Bordes redondeados como el formulario */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); /* Sombra bonita */
+    border: 3px solid rgba(255, 255, 255, 0.8); /* Un marquito blanco semitransparente */
+    transition: transform 0.3s ease;
+}
+
+/* Un pequeño efecto al pasar el mouse por las fotos */
+.side-img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+.side-photo-container.right .side-img:hover {
+     transform: scale(1.05) rotate(2deg);
+}
+
+
+/* --- RESPONSIVE: PARA QUE SE VEA BIEN EN CELULARES --- */
+/* Cuando la pantalla sea menor a 900px (tablets y celulares) */
+@media (max-width: 900px) {
+    .main-wrapper {
+        flex-direction: column; /* Cambia la fila por una columna vertical */
+        gap: 20px;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        height: auto; /* Permite scroll si es necesario */
+    }
+
+    /* En celular, las fotos se hacen más pequeñas y horizontales */
+    .side-img {
+        max-width: 80%; /* Un ancho razonable en celular */
+        height: 150px; /* Menos altura para no ocupar toda la pantalla */
+    }
+    
+    /* Opcional: Si en celular prefieres ocultar las fotos para que sea más directo:
+    .side-photo-container { display: none; } 
+    */
+}
+
+/* Ajuste necesario para el body en celulares para permitir scroll */
+@media (max-width: 900px) {
+    body {
+         height: auto;
+         min-height: 100vh;
+    }
+}
